@@ -85,6 +85,7 @@ body.cwall #cwall{opacity:1;transition:opacity .2s}
 #ccap{position:absolute;left:120px;top:140px;z-index:15;background:#F62634;color:#fff;font-family:var(--ft);font-size:46px;font-weight:500;padding:12px 34px;border-radius:8px;opacity:0;transform:translateX(-40px);transition:opacity .25s,transform .4s cubic-bezier(.2,.9,.3,1.2)}
 #ccap.on{opacity:1;transform:none}
 .scene.instant,.scene.instant *{transition:none!important}
+#stage.nofade,#stage.nofade::before,#stage.nofade::after,#stage.nofade #amb{transition:none!important}
 body.cold #hdr{opacity:0!important}
 #sub span{color:#fff;font-size:52px;line-height:1.3;letter-spacing:1px;text-align:center;max-width:1680px;
   -webkit-text-stroke:9px #24262D;paint-order:stroke fill;text-shadow:0 4px 14px rgba(36,38,45,.35)}
@@ -1329,7 +1330,7 @@ const prog=$('prog');
    cap: optional red caption tag; big: impact text slammed in after the lines; hold: ms a picture-only shot (a:[]) stays;
    wall: lines whose final pictures are shown side by side and turn grey, then msg appears; fl: flash colour into the shot (k black / w white); end: the music drops out */
 const COLD=[
-  {v:63,a:[{i:63,from:282.22,text:'它刚刚升空，便化作一团火球和浓烟'}],fl:'k',bigHold:3.2,big:'史上最昂贵的软件 Bug 之一',sub:'损失数亿美元'},   // "然而，" cut off
+  {v:63,a:[{i:63,from:282.22,text:'它刚刚升空，便化作一团火球和浓烟'}],bigHold:3.2,big:'史上最昂贵的软件 Bug 之一',sub:'损失数亿美元'},   // "然而，" cut off
   {v:68,a:[68],fl:'k',big:'任务失败',sub:'飞行近 10 个月、跨越数亿公里之后'},
   {v:72,a:[{i:72,from:327.31,pre:.25,text:'因设计缺陷和测试不足，变成了致命的陷阱'}],fl:'k',big:'致命事故',sub:'患者遭受了远超正常剂量的辐射'},
   {wall:[63,68,72],focus:[560,1460,700],a:[],hold:3000,msg:'这些错误<br>本可以在 <b>测试阶段</b><br>就被发现'}];   // the three side by side, turning grey; the music drops out; then the main video
@@ -1343,6 +1344,9 @@ function coldTiming(){let acc=0;COLD.forEach((s,k)=>{coldT[k]=acc;const aud=s.a|
 coldTiming();
 const coldWait=(ms,t)=>new Promise((res,rej)=>setTimeout(()=>t===coldTok?res():rej(),ms));
 function coldFlash(k){const f=$('cflash');f.classList.remove('go');f.style.background=k==='w'?'#fff':'#000';void f.offsetWidth;f.classList.add('go')}
+/* straight cut into the shot just shown: the previous picture is gone at once (it used to linger while fading out), and the new
+   scene and the stage background are at full strength from the first frame */
+function coldCut(){scn.querySelectorAll('.scene.out').forEach(o=>o.remove());root.style.animation='none';stage.classList.add('nofade');void stage.offsetWidth;requestAnimationFrame(()=>requestAnimationFrame(()=>stage.classList.remove('nofade')))}
 function coldBig(t,sub){const c=$('cbig'),v=$('cvig');c.classList.remove('on');v.classList.toggle('on',!!t);   // the frame's edges darken while the text shows
   if(t){c.innerHTML='';c.append(t);if(sub){const e=document.createElement('span');e.className='s';e.textContent=sub;c.append(e)}
     c.style.fontSize=Math.min(150,Math.floor(1820/t.length))+'px';void c.offsetWidth;c.classList.add('on')}}
@@ -1374,7 +1378,7 @@ function coldClip(c,t){const i=c.i??c;return new Promise((res,rej)=>{narrStop();
     if(narr.ended||narr.currentTime>=NARR.ends[i]+.08){clearInterval(iv);narr.pause();music.duck(false);res()}},30)})}
 async function coldRun(k0=0){const t=++coldTok;document.body.classList.add('cold');music.start(k0===0);
   try{for(let k=k0;k<COLD.length;k++){const s=COLD[k],aud=s.a||[s.v];let at=coldT[k]+.25;coldAt=k;coldProg(coldT[k]);
-      musVol(s.wall?2/3:1);if(s.fl)coldFlash(s.fl);coldBig('');document.body.classList.remove('cwall');if(!s.wall)coldShow(shotPic(s));coldCap(s.cap);if(s.end)music.cue(true,.4);
+      musVol(s.wall?2/3:1);if(s.fl)coldFlash(s.fl);coldBig('');document.body.classList.remove('cwall');if(!s.wall){coldShow(shotPic(s));coldCut()}coldCap(s.cap);if(s.end)music.cue(true,.4);
       if(s.wall){subT.textContent='';const w=coldWall(s.wall,s.focus);
         for(const e of w.querySelectorAll('.cw')){e.classList.add('in');music.sfx('swish');await coldWait(150,t)}   // quick, each one readable
         await coldWait(200,t);w.classList.add('freeze','grey','push');   // freeze, drain the colour, slow push-in (the music carries on)
@@ -1481,13 +1485,20 @@ function schedule(){clearTimeout(timer);const my=++token;if(!playing)return;cons
 function next(){if(pos<flat.length-1){go(pos+1);schedule()}else{setPlaying(false);if(recorder&&recorder.state==='recording')setTimeout(()=>recorder.stop(),1200)}}
 /* starting playback from the very first line (re)renders the opening, so its animation always begins when Play is pressed */
 /* Play from a fresh start (blank frame) or from inside the montage runs the montage; pausing inside it keeps the shot */
-function setPlaying(v){
+/* blank lead-in: the first Play from a fresh page holds the plain white frame for LEAD_IN seconds (silent), so a screen
+   recording has a clean stretch to trim. Pressing Play again or seeking cancels it; the built-in export skips it. */
+const LEAD_IN=5;let leadIn=null;
+const leadStop=()=>{if(!leadIn)return false;clearTimeout(leadIn);leadIn=null;$('bPlay').textContent='▶';return true};
+function setPlaying(v,now){
+  if(leadStop())return;
+  if(v&&!now&&!recorder&&!playing&&!coldSkip&&!coldIn()&&pos===0&&cur===-1){$('bPlay').textContent='❚❚';music.warm();
+    leadIn=setTimeout(()=>{leadIn=null;setPlaying(true,true)},LEAD_IN*1000);return}
   if(v&&coldOn&&!coldSkip&&(coldIn()||pos===0&&cur===-1)){playing=true;$('bPlay').textContent='❚❚';coldRun(coldAt??0);return}
   coldSkip=false;if(!v&&coldIn()){coldTok++;narrStop()}
   playing=v;$('bPlay').textContent=v?'❚❚':'▶';if(v){music.start(pos===0);if(pos===0){cur=-1;go(0)}music.cue(pos===flat.length-1,flat[pos].dur/speed);schedule()}else{music.pause();narrStop();clearTimeout(timer);token++;window.speechSynthesis&&speechSynthesis.cancel()}}
-function jump(p){if(coldIn())coldLeave();go(p);if(playing)schedule()}
+function jump(p){leadStop();if(coldIn())coldLeave();go(p);if(playing)schedule()}
 /* seek into the montage: shot k plays at once if playing, else waits there for Play */
-function coldSeek(k){if(!coldIn()){clearTimeout(timer);token++;narrStop();window.speechSynthesis&&speechSynthesis.cancel()}
+function coldSeek(k){leadStop();if(!coldIn()){clearTimeout(timer);token++;narrStop();window.speechSynthesis&&speechSynthesis.cancel()}
   pos=0;if(playing){coldAt=k;coldRun(k)}else coldPose(k)}
 const sceneStart=si=>flat.findIndex(f=>f.si===si);
 function jumpScene(d){const si=Math.max(0,Math.min(scenes.length-1,flat[pos].si+d));jump(sceneStart(si))}
