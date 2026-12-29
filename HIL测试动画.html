@@ -678,22 +678,17 @@ const scenes=[
    /* VT System also powers the SUT */
    +A('M1420,478 C1445,415 1520,400 1612,400',{c:'amber'})+T(1505,380,'供电',{size:24,w:700,fill:C.amber}),'draw')},
 
-{ch:'01 什么是HIL测试',cues:['借助Vector的HIL测试平台，可以高效地进行大量测试','这不仅能够加快开发','降低成本','还能提升产品质量','那么，HIL 测试为何能够带来这些价值？'],svg:
+{ch:'01 什么是HIL测试',cues:['借助Vector的HIL测试平台，可以高效地进行大量测试','这能够加快开发','降低成本','那么，HIL 测试为何能够带来这些价值？'],svg:
  Array.from({length:40},(_,i)=>{const r=Math.floor(i/8),c=i%8,x=110+c*88,y=130+r*88;
-   return R(0,`<rect x="${x}" y="${y}" width="68" height="68" rx="12" fill="${C.greenL}" stroke="${C.green}" stroke-width="3"/><path d="M${x+18},${y+35} l11,11 l21,-22" fill="none" stroke="${C.green}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`,'pop',{d:3.3+i*.03})   /* checks fill in as "执行大量测试" is said */}).join('') +[['clock','加快开发',C.blue,C.blueL],['money','降低成本',C.green,C.greenL],['checklist','提升质量',C.amber,C.amberL]].map(([ic,t,c,f],i)=>
-   R(i+1,B(940,120+i*160,880,130,{rx:20})+`<circle cx="1020" cy="${185+i*160}" r="44" fill="${f}"/>`
-   +(ic==='clock'?g(1020,185+i*160,`<circle r="24" fill="none" stroke="${c}" stroke-width="3.5"/><path d="M0,-16 V0 L10,10" fill="none" stroke="${c}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>`)
-    :ic==='money'?g(1020,183+i*160,`<g fill="${f}" stroke="${c}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">`
+   return R(0,`<rect x="${x}" y="${y}" width="68" height="68" rx="12" fill="${C.greenL}" stroke="${C.green}" stroke-width="3"/><path d="M${x+18},${y+35} l11,11 l21,-22" fill="none" stroke="${C.green}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`,'pop',{d:3.3+i*.03})   /* checks fill in as "执行大量测试" is said */}).join('') +[['clock','加快开发',C.blue,C.blueL],['money','降低成本',C.green,C.greenL]].map(([ic,t,c,f],i)=>
+   R(i+1,B(940,180+i*190,880,130,{rx:20})+`<circle cx="1020" cy="${245+i*190}" r="44" fill="${f}"/>`
+   +(ic==='clock'?g(1020,245+i*190,`<circle r="24" fill="none" stroke="${c}" stroke-width="3.5"/><path d="M0,-16 V0 L10,10" fill="none" stroke="${c}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>`)
+    :ic==='money'?g(1020,243+i*190,`<g fill="${f}" stroke="${c}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">`
        +`<rect x="-27" y="-20" width="54" height="28" rx="1.5" fill="none"/>`
        +`<path d="M-19,2 V20 A9,3.5 0 0 0 -1,20 V2"/><ellipse cx="-10" cy="2" rx="9" ry="3.5"/><path d="M-19,8 A9,3.5 0 0 0 -1,8 M-19,14 A9,3.5 0 0 0 -1,14" fill="none"/>`
        +`<path d="M0,12 V20 A9,3.5 0 0 0 18,20 V12"/><ellipse cx="9" cy="12" rx="9" ry="3.5"/><path d="M0,16 A9,3.5 0 0 0 18,16" fill="none"/></g>`
        +`<text x="9" y="-6" font-size="12" fill="${c}" text-anchor="middle" dominant-baseline="central">100</text>`)
-    :ic==='checklist'?g(1020,185+i*160,`<g fill="none" stroke="${c}" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">`
-       +`<path d="M-14,-18 H-22 V21 H-3 M2.5,-18 H8.5 V5"/><path d="M-15,-15 L-13.6,-20 H-10 V-22.5 H-0.5 V-20 H3 L4.4,-15 Z"/>`
-       +`<path d="M-17.9,-7 H-6.1 M-17.9,3.7 H-6.1 M-17.9,14.3 H-6.1"/><path d="M-2.7,-9 L-0.8,-7 L3.7,-11.5 M-2.7,1.6 L-0.8,3.6 L3.7,-0.9"/>`
-       +`<rect x="0.7" y="8.3" width="22" height="12.4" fill="${f}"/><path d="M4.4,20.7 V23 H10 V20.7 M13.6,20.7 V23 H19.4 V20.7"/></g>`
-       +`<text x="11.7" y="14.7" font-size="7.5" font-weight="600" fill="${c}" text-anchor="middle" dominant-baseline="central">ECU</text>`)
-    :T(1020,185+i*160,ic,{size:46,w:800,fill:c}))+T(1100,185+i*160,t,{a:'start',size:46,w:800}),'right')).join('')},
+    :T(1020,245+i*190,ic,{size:46,w:800,fill:c}))+T(1100,245+i*190,t,{a:'start',size:46,w:800}),'right')).join('')},
 
 {ch:'02 为什么要进行HIL测试',grad:2,cues:['这就是我们接下来要探讨的主题：为什么要进行HIL测试'],svg:chapter('02','为什么要进行 HIL 测试？','WHY HIL TESTING')},
 
@@ -1320,11 +1315,11 @@ const stage=$('stage'),scn=$('scn'),sub=$('sub'),subT=sub.firstElementChild,chap
 const flat=[];scenes.forEach((s,si)=>s.cues.forEach((text,ci)=>flat.push({si,ci,text})));
 const wt=s=>{let w=0;for(const ch of s)w+=/[\x00-\xff]/.test(ch)?(/\s/.test(ch)?.1:.4):(/[，。：；？！、]/.test(ch)?.5:1);return w};
 /* recorded narration: start / end (s) of every spoken line in assets/narration.m4a, found automatically from the pauses
-   between sentences and matched to the 137 lines; edit a number here to nudge a line. The opening logo plays for
+   between sentences and matched to the 136 lines; edit a number here to nudge a line. The opening logo plays for
    `lead` seconds before the voice starts. */
-const NARR={src:'assets/narration.m4a',lead:1.5,
-  starts:[0.12, 3.48, 7.76, 12.82, 15.88, 20.44, 24.34, 27.96, 31.36, 37.7, 40.72, 47.9, 53.08, 56, 59.44, 65.26, 70.78, 74.8, 79.28, 82.92, 87.42, 89.56, 95.16, 99.14, 102.46, 106.22, 109.58, 112.64, 113.76, 117.46, 122.92, 126.36, 129.7, 133.68, 138.68, 143.4, 145.7, 152.2, 157.26, 161.94, 165.3, 170.32, 177.42, 181.08, 184.36, 188, 192.56, 196.9, 201.84, 209.28, 214.1, 219.04, 223.8, 229.5, 235.76, 240.86, 247.76, 253.74, 256.06, 257.28, 259.98, 264.08, 272.04, 278.42, 283.66, 289.18, 296.08, 301.92, 304.74, 308.8, 313.3, 318.64, 323.72, 329.24, 335.36, 340.76, 346.3, 352.5, 358.3, 363.6, 367.26, 374.24, 379.98, 387.98, 393.3, 399.1, 404.7, 408.84, 414.74, 422.44, 426.26, 429.96, 432.86, 438.12, 443.02, 446.92, 455.3, 460.56, 467.7, 470.26, 477.28, 481.24, 489.32, 494.74, 498.68, 502.18, 507.48, 513.92, 520.44, 525.7, 527.78, 532.64, 539.22, 542.58, 547.08, 552.32, 556.5, 560.44, 565.02, 567.8, 573.18, 576.8, 579.78, 583.82, 589.66, 593.22, 598.96, 603.2, 607.38, 612.14, 617.7, 620.56, 621.9, 626.6, 630.24, 632.1, 636.78],
-  ends:[2.62, 6.26, 11.94, 14.98, 19.52, 22.74, 27.54, 29.34, 35.96, 39.6, 46.48, 52.3, 54.42, 59, 64.34, 70.14, 72.68, 78.68, 82.22, 85.56, 89.2, 94.08, 98.38, 101.5, 105.52, 109.08, 111.18, 113.46, 116.74, 121.2, 126, 128.18, 133.04, 138.14, 141.58, 145.08, 151.24, 155.2, 160.72, 164.3, 167.82, 175.78, 180.48, 183.56, 187.76, 190.42, 196.4, 200.56, 207.12, 213.18, 217.36, 222.74, 228.74, 233.54, 240.2, 245.96, 252.3, 255.48, 257.06, 258.72, 263.48, 269.68, 276.66, 283.14, 287.82, 294.76, 299.84, 303.88, 308.2, 312.14, 316.9, 322.38, 328.14, 333.4, 339.7, 345.36, 349.64, 357.72, 362.22, 366.48, 372.02, 378.6, 386.94, 392.42, 397.56, 403.56, 408.14, 413.82, 420.18, 425.32, 429.66, 431.14, 437.36, 442.04, 445.56, 452.04, 459.8, 466.6, 469.74, 475.04, 480.2, 488.08, 493, 497.98, 501.36, 506, 513.02, 518.52, 525, 526.9, 530.92, 538.66, 541.32, 546.36, 551.08, 555.04, 559.7, 563.78, 567.42, 572.2, 575.26, 579.16, 582.96, 588.38, 592.44, 597.48, 602.56, 606.52, 610.3, 616.7, 619.28, 621.28, 624.66, 629.76, 631.28, 636.1, 637.98]};
+const NARR={src:'assets/narration.m4a?v=2',lead:1.5,
+  starts:[0.12, 3.48, 7.76, 12.82, 15.88, 20.44, 24.34, 27.96, 31.36, 37.7, 40.72, 47.9, 53.08, 56, 59.44, 65.26, 70.78, 74.8, 79.28, 82.92, 87.42, 89.56, 95.16, 99.14, 102.46, 106.22, 109.58, 112.64, 113.76, 117.46, 122.92, 126.36, 129.7, 133.68, 138.68, 143.4, 145.7, 152.2, 157.26, 161.94, 165.3, 170.32, 177.42, 181.08, 184.36, 188, 192.56, 196.9, 201.84, 209.28, 214.1, 219.04, 223.8, 229.5, 235.76, 240.86, 247.76, 253.74, 255.78, 257.84, 261.94, 269.9, 276.28, 281.52, 287.04, 293.94, 299.78, 302.6, 306.66, 311.16, 316.5, 321.58, 327.1, 333.22, 338.62, 344.16, 350.36, 356.16, 361.46, 365.12, 372.1, 377.84, 385.84, 391.16, 396.96, 402.56, 406.7, 412.6, 420.3, 424.12, 427.82, 430.72, 435.98, 440.88, 444.78, 453.16, 458.42, 465.56, 468.12, 475.14, 479.1, 487.18, 492.6, 496.54, 500.04, 505.34, 511.78, 518.3, 523.56, 525.64, 530.5, 537.08, 540.44, 544.94, 550.18, 554.36, 558.3, 562.88, 565.66, 571.04, 574.66, 577.64, 581.68, 587.52, 591.08, 596.82, 601.06, 605.24, 610, 615.56, 618.42, 619.76, 624.46, 628.1, 629.96, 634.64],
+  ends:[2.62, 6.26, 11.94, 14.98, 19.52, 22.74, 27.54, 29.34, 35.96, 39.6, 46.48, 52.3, 54.42, 59, 64.34, 70.14, 72.68, 78.68, 82.22, 85.56, 89.2, 94.08, 98.38, 101.5, 105.52, 109.08, 111.18, 113.46, 116.74, 121.2, 126, 128.18, 133.04, 138.14, 141.58, 145.08, 151.24, 155.2, 160.72, 164.3, 167.82, 175.78, 180.48, 183.56, 187.76, 190.42, 196.4, 200.56, 207.12, 213.18, 217.36, 222.74, 228.74, 233.54, 240.2, 245.96, 252.3, 255.2, 256.78, 261.34, 267.54, 274.52, 281, 285.68, 292.62, 297.7, 301.74, 306.06, 310, 314.76, 320.24, 326, 331.26, 337.56, 343.22, 347.5, 355.58, 360.08, 364.34, 369.88, 376.46, 384.8, 390.28, 395.42, 401.42, 406, 411.68, 418.04, 423.18, 427.52, 429, 435.22, 439.9, 443.42, 449.9, 457.66, 464.46, 467.6, 472.9, 478.06, 485.94, 490.86, 495.84, 499.22, 503.86, 510.88, 516.38, 522.86, 524.76, 528.78, 536.52, 539.18, 544.22, 548.94, 552.9, 557.56, 561.64, 565.28, 570.06, 573.12, 577.02, 580.82, 586.24, 590.3, 595.34, 600.42, 604.38, 608.16, 614.56, 617.14, 619.14, 622.52, 627.62, 629.14, 633.96, 635.84]};
 let total=0,narrOn=flat.filter(c=>c.text).length===NARR.starts.length;
 const prog=$('prog');
 /* ---------- cold open: a short highlight montage played before the opening, cut from existing scenes + narration ----------
@@ -1334,10 +1329,10 @@ const prog=$('prog');
    cap: optional red caption tag; big: impact text slammed in after the lines; hold: ms a picture-only shot (a:[]) stays;
    wall: lines whose final pictures are shown side by side and turn grey, then msg appears; fl: flash colour into the shot (k black / w white); end: the music drops out */
 const COLD=[
-  {v:64,a:[{i:64,from:284.36,text:'它刚刚升空，便化作一团火球和浓烟'}],fl:'k',bigHold:3.2,big:'史上最昂贵的软件 Bug 之一',sub:'损失数亿美元'},   // "然而，" cut off
-  {v:69,a:[69],fl:'k',big:'任务失败',sub:'飞行近 10 个月、跨越数亿公里之后'},
-  {v:73,a:[{i:73,from:329.45,pre:.25,text:'因设计缺陷和测试不足，变成了致命的陷阱'}],fl:'k',big:'致命事故',sub:'患者遭受了远超正常剂量的辐射'},
-  {wall:[64,69,73],focus:[560,1460,700],a:[],hold:3000,msg:'这些错误<br>本可以在 <b>测试阶段</b><br>就被发现'}];   // the three side by side, turning grey; the music drops out; then the main video
+  {v:63,a:[{i:63,from:282.22,text:'它刚刚升空，便化作一团火球和浓烟'}],fl:'k',bigHold:3.2,big:'史上最昂贵的软件 Bug 之一',sub:'损失数亿美元'},   // "然而，" cut off
+  {v:68,a:[68],fl:'k',big:'任务失败',sub:'飞行近 10 个月、跨越数亿公里之后'},
+  {v:72,a:[{i:72,from:327.31,pre:.25,text:'因设计缺陷和测试不足，变成了致命的陷阱'}],fl:'k',big:'致命事故',sub:'患者遭受了远超正常剂量的辐射'},
+  {wall:[63,68,72],focus:[560,1460,700],a:[],hold:3000,msg:'这些错误<br>本可以在 <b>测试阶段</b><br>就被发现'}];   // the three side by side, turning grey; the music drops out; then the main video
 const COLD_RATE=1.2,COLD_BIG=2;   // montage voice rate; how long (s) the big text holds after a line
 let coldOn=true,coldTok=0,coldSkip=false,coldAt=null,coldDur=0;const coldT=[];   // coldAt: shot index while inside the montage
 const coldIn=()=>coldAt!=null;
